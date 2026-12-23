@@ -1,0 +1,37 @@
+{
+  "name": "kospi-statusbar",
+  "displayName": "KOSPI Statusbar",
+  "description": "在状态栏实时显示韩国 KOSPI 指数行情（新浪财经数据源，3 秒刷新）",
+  "version": "0.0.2",
+  "publisher": "chess",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "kospi-statusbar.refresh",
+        "title": "KOSPI: 立即刷新行情"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "npm run compile && node --test dist/"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.0"
+  }
+}
